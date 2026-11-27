@@ -13,6 +13,7 @@ Daily laboratory experiments and workbench batteries by Rusty Williams McMurray 
 
 Each day folder has its own `README.md` summarizing what was tested and what held, failed or stayed open, with pointers to the source files.
 
+- [2026-03-13](2026/03/2026-03-13/) — Ai Global Impact of Society (a single AI model's conditional read, not a formal peer review)
 - [2026-09-21](2026/09/2026-09-21/) — Raised Not Rented v0.13 and The Commons sandbox archive
 - [2026-10-03](2026/10/2026-10-03/) — Constitutional Commons v0.3 (parables) and Living SCS v1.1.6 layer 2
 - [2026-10-04](2026/10/2026-10-04/) — Commons v0.3.1 three-way check, erratum, and Living SCS four-case judge gate
