@@ -30,6 +30,9 @@ Each day folder has its own `README.md` summarizing what was tested and what hel
 - [2026-11-07](2026/11/2026-11-07/) — swarm_r0 v0.2.0 (R0 FAIL; paper direction not reproduced)
 - [2026-11-09](2026/11/2026-11-09/) — Gospel grace reading, and commons / dwelling_grace history-seat review
 - [2026-11-10](2026/11/2026-11-10/) — Relational Transitions v0.1 history-seat review
+- [2026-11-30](2026/11/2026-11-30/) — Attractor-structure test (C1–C5), Dwelling-Crossing test (D1–D3), and engine rebuild from equations
+- [2026-12-01](2026/12/2026-12-01/) — D3 no-head-start check
+- [2026-12-03](2026/12/2026-12-03/) — Old-style census side check of the LOW attractor
 
 ## Layout
 

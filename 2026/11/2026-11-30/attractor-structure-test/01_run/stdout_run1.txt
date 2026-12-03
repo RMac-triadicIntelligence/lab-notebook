@@ -1,0 +1,24 @@
+======================================================================
+ ATTRACTOR-STRUCTURE TEST
+======================================================================
+ census 120 inits -> distinct (m,c,D)@2dp: 2
+    m=0.00 c=0.00 D=1.00  count=3
+    m=0.87 c=0.23 D=0.32  count=117
+ max |D - D*(m)| over all terminals = 0.00000
+ min terminal D = 0.317   (arming threshold Da = 0.22)
+ LOW reached from facets=0.10: True  (m=0.000 c=0.000 D=1.000)
+ min nudge on ONE facet to flip LOW->HIGH = 0.25
+ closure c pushed to 0.6 from LOW -> m=0.000 c=0.000  flips=False
+ genesis attractors (15x15 grid): [(0.0, 0.0), (0.98, 0.98)]
+    intervene t=2   min nudge to flip = 0.14
+    intervene t=5   min nudge to flip = 0.21
+    intervene t=10  min nudge to flip = 0.26
+    intervene t=25  min nudge to flip = 0.29
+    intervene t=45  min nudge to flip = 0.29
+----------------------------------------------------------------------
+  C1 two attractors                  HOLDS
+  C2 D slaved to m                   HOLDS
+  C3 D never below Da                HOLDS
+  C4 LOW flips via facets, not c     HOLDS
+  C5 genesis bistable, no readiness  HOLDS
+======================================================================

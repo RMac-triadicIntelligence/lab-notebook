@@ -1,0 +1,56 @@
+==============================================================================
+ D3 NO-HEAD-START CHECK
+==============================================================================
+ original imported from: /workspace/attractor-test-2026-12-01-d3check/00_original_upload/99996ee0ecf454ba9a4131bf3fa1c1a88b6f3b8fec9393e2a6c4aeb6be2cf29e.py
+ original sha256:        8f1dee187c242ece81f6a05e47ea997a1e6cdea5b14cdc8c2861e746617bed9e
+ engine source:          IMPORTED (make_f, run, min_push, sig, logit, hill, LOW)
+ import method:          sha256-verified exec of original through LOW/Ds,
+                         driver not executed (original has no __main__ guard)
+ min_push / flip:        exact imported functions
+ facet-clamp (arm B wait only): parallel of original D-clamp, in this file
+
+ Arm A/B init (D1 LOW facets, c, Mf, Ms; D starts 0.02):
+     {'x1': 0.001, 'x2': 0.001, 'x3': 0.001, 'x4': 0.001, 'c': 0.001, 'Mf': 0.01, 'Ms': 0.01, 'D': 0.02}
+ Arm C init (original D3, unchanged):
+     {'x1': 0.1, 'x2': 0.1, 'x3': 0.1, 'x4': 0.1, 'c': 0.05, 'Mf': 0.1, 'Ms': 0.1, 'D': 0.02}
+ times: (0.0, 1.0, 2.0, 4.0, 8.0, 20.0, 40.0)
+
+ Note from D1 LOW vector (original line 56, not used as D start here):
+     facets=[0.001 0.001 0.001 0.001] c=0.001000 Mf=0.010000 Ms=0.010000 D=0.500000
+     D1 then clamps D; this check starts D at 0.02 and leaves it free.
+     Context: the 30 Nov LOW attractor sits near (m,c,D)≈(0,0,1),
+     so A/B at D=0.02 with facets at 0.001 start off that attractor.
+
+ A  no head start (free-running)
+     t=0.0   facets4=0.001  facets3=0.001  D=0.020  c=0.001  Mf=0.010  Ms=0.010  min push = 0.28
+     t=1.0   facets4=0.001  facets3=0.001  D=0.559  c=0.000  Mf=0.004  Ms=0.010  min push = 0.26
+     t=2.0   facets4=0.001  facets3=0.001  D=0.802  c=0.000  Mf=0.002  Ms=0.009  min push = 0.25
+     t=4.0   facets4=0.000  facets3=0.001  D=0.960  c=0.000  Mf=0.001  Ms=0.007  min push = 0.24
+     t=8.0   facets4=0.000  facets3=0.000  D=0.998  c=0.000  Mf=0.000  Ms=0.005  min push = 0.24
+     t=20.0  facets4=0.000  facets3=0.000  D=1.000  c=0.000  Mf=0.000  Ms=0.001  min push = 0.24
+     t=40.0  facets4=0.000  facets3=0.000  D=1.000  c=0.000  Mf=0.000  Ms=0.000  min push = 0.24
+ B  facets held at 0.001 during the wait only
+     t=0.0   facets4=0.001  facets3=0.001  D=0.020  c=0.001  Mf=0.010  Ms=0.010  min push = 0.28
+     t=1.0   facets4=0.001  facets3=0.001  D=0.559  c=0.000  Mf=0.004  Ms=0.010  min push = 0.26
+     t=2.0   facets4=0.001  facets3=0.001  D=0.802  c=0.000  Mf=0.002  Ms=0.009  min push = 0.25
+     t=4.0   facets4=0.001  facets3=0.001  D=0.960  c=0.000  Mf=0.001  Ms=0.007  min push = 0.24
+     t=8.0   facets4=0.001  facets3=0.001  D=0.998  c=0.000  Mf=0.001  Ms=0.005  min push = 0.24
+     t=20.0  facets4=0.001  facets3=0.001  D=1.000  c=0.000  Mf=0.001  Ms=0.002  min push = 0.24
+     t=40.0  facets4=0.001  facets3=0.001  D=1.000  c=0.000  Mf=0.001  Ms=0.001  min push = 0.24
+ C  sanity: original D3 head-start arm
+     t=0.0   facets4=0.100  facets3=0.100  D=0.020  c=0.050  Mf=0.100  Ms=0.100  min push = 0.15
+     t=1.0   facets4=0.079  facets3=0.084  D=0.522  c=0.020  Mf=0.092  Ms=0.100  min push = 0.15
+     t=2.0   facets4=0.065  facets3=0.073  D=0.764  c=0.022  Mf=0.078  Ms=0.098  min push = 0.16
+     t=4.0   facets4=0.049  facets3=0.060  D=0.935  c=0.032  Mf=0.057  Ms=0.091  min push = 0.17
+     t=8.0   facets4=0.032  facets3=0.041  D=0.986  c=0.034  Mf=0.035  Ms=0.072  min push = 0.19
+     t=20.0  facets4=0.010  facets3=0.014  D=0.996  c=0.013  Mf=0.011  Ms=0.030  min push = 0.22
+     t=40.0  facets4=0.002  facets3=0.002  D=0.999  c=0.002  Mf=0.002  Ms=0.006  min push = 0.24
+------------------------------------------------------------------------------
+ C vs saved original D3 min-push at t = 0, 1, 4, 20, 40:
+     t=0.0   got 0.15  expected 0.15  MATCH
+     t=1.0   got 0.15  expected 0.15  MATCH
+     t=4.0   got 0.17  expected 0.17  MATCH
+     t=20.0  got 0.22  expected 0.22  MATCH
+     t=40.0  got 0.24  expected 0.24  MATCH
+  C sanity                       HOLDS
+==============================================================================

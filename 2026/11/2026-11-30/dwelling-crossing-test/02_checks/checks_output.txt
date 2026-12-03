@@ -1,0 +1,144 @@
+======================================================================
+ INDEPENDENT CHECKS — Dwelling-Crossing Test
+ (does not change original verdicts)
+======================================================================
+
+--- Recomputed series (same functions, same inits) ---
+  D1  D=0.0  min push = 0.33
+  D1  D=0.2  min push = 0.31
+  D1  D=0.4  min push = 0.29
+  D1  D=0.6  min push = 0.27
+  D1  D=0.8  min push = 0.26
+  D1  D=1.0  min push = 0.24
+  D2  D=0.0  min push = 0.33
+  D2  D=0.2  min push = 0.33
+  D2  D=0.4  min push = 0.33
+  D2  D=0.6  min push = 0.33
+  D2  D=0.8  min push = 0.33
+  D2  D=1.0  min push = 0.33
+  D3  t=0.0   x1-x3=0.100000  all4=0.100000  x4=0.100000  c=0.050000  D=0.020000  min push = 0.15
+       full 8-var: [0.1 , 0.1 , 0.1 , 0.1 , 0.05, 0.1 , 0.1 , 0.02]
+  D3  t=1.0   x1-x3=0.083804  all4=0.078958  x4=0.064417  c=0.020189  D=0.522332  min push = 0.15
+       full 8-var: [0.083804, 0.083804, 0.083804, 0.064417, 0.020189, 0.091723, 0.099623,
+ 0.522332]
+  D3  t=4.0   x1-x3=0.059551  all4=0.048966  x4=0.017214  c=0.032424  D=0.935489  min push = 0.17
+       full 8-var: [0.059551, 0.059551, 0.059551, 0.017214, 0.032424, 0.057241, 0.090973,
+ 0.935489]
+  D3  t=20.0  x1-x3=0.013931  all4=0.010452  x4=0.000015  c=0.013217  D=0.996287  min push = 0.22
+       full 8-var: [1.393142e-02, 1.393142e-02, 1.393142e-02, 1.509171e-05, 1.321711e-02,
+ 1.147927e-02, 3.031488e-02, 9.962874e-01]
+  D3  t=40.0  x1-x3=0.002371  all4=0.001779  x4=0.000000  c=0.002299  D=0.999374  min push = 0.24
+       full 8-var: [2.371476e-03, 2.371476e-03, 2.371476e-03, 3.131018e-09, 2.299026e-03,
+ 1.950687e-03, 5.946853e-03, 9.993743e-01]
+
+ Predicates recomputed (should match the printed run):
+  D1 more dwelling -> smaller push   HOLDS
+  D2 control is flat                 HOLDS
+  D3 waiting is harder overall       HOLDS
+
+--- (a) D1 predicate logic ---
+  series a = [0.33, 0.31, 0.29, 0.27, 0.26, 0.24]
+  step diffs (a[i+1]-a[i]) = [-0.02, -0.02, -0.02, -0.01, -0.02]
+  strictly decreasing: True
+  non-increasing (<=), which is what the code tests: True
+  total drop a[0]-a[-1] = 0.09000000000000002   (threshold >= 0.03)
+  NOTE: a plateau between D-steps would still satisfy the monotonic test.
+  The 0.03 floor is an effect-size requirement, not implied by 'falls' alone.
+
+--- (b) D2 control logic and leftover D path ---
+  series b = [0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+  max(b)-min(b) = 0.0   (threshold <= 0.01)
+  'does NOT change with D' is tested as variation within one 0.01 grid step,
+  not as exact equality. In this run the series is exactly constant.
+  Control switch: Df = D if d_in_facets else 0.0 is used only in coup and dec.
+  The closure equation still uses D (not Df):
+    dc = clip(2.5*div*(1-c) - m*c - 1.2*D*c - 1.4*(1-x4)*c*(1-D), -2, 2)
+  So D is removed from facet coupling/decay, but not from closure c.
+  In this run that leftover path did not move min-push at 0.01 resolution.
+  LOW start state (sigmoid): [0.001, 0.001, 0.001, 0.001, 0.001, 0.01 , 0.01 , 0.5  ]
+  At the D1/D2 init, c≈0.001, so -1.2*D*c and (1-D) terms in dc start small.
+
+--- (c) D3 predicate logic and reporting ---
+  series w = [0.15, 0.15, 0.17, 0.22, 0.24]
+  coded test is only w[-1] > w[0]: 0.24 > 0.15 = True
+  series is monotonically non-decreasing: True
+  any step falls: False
+  NOTE: a dip at an intermediate wait would still pass the coded test.
+  In this run the weaker test and full monotonicity AGREE (never falls).
+  D actually filled? t=0 D=0.020000  t=40 D=0.999374
+  (the claim text says 'even though D has filled'; that is not a coded predicate.)
+  Printed 'facets=' uses x[:3].mean() — x1,x2,x3 only, not x4.
+    t=0.0  x123=0.100000 all4=0.100000 x4=0.100000  (print would show 0.100)
+    t=1.0  x123=0.083804 all4=0.078958 x4=0.064417  (print would show 0.084)
+    t=4.0  x123=0.059551 all4=0.048966 x4=0.017214  (print would show 0.060)
+    t=20.0 x123=0.013931 all4=0.010452 x4=0.000015  (print would show 0.014)
+    t=40.0 x123=0.002371 all4=0.001779 x4=0.000000  (print would show 0.002)
+
+--- (d) min_push binary search: boundary check and flips() monotonicity ---
+  For each reported min push p, check flips(p) is True and flips(p-0.01) is False.
+  Also probe a few larger k to see if flips() stays True (binary search assumes that).
+    D1 D=0.0  k=0.31  settled m=0.0000  flips=False
+    D1 D=0.0  k=0.32  settled m=0.0000  flips=False
+    D1 D=0.0  k=0.33  settled m=0.8678  flips=True
+    D1 D=0.0  k=0.34  settled m=0.8678  flips=True
+    D1 D=0.0  k=0.38  settled m=0.8678  flips=True
+    D1 D=0.0  k=0.96  settled m=0.8678  flips=True
+    D1 D=0.0: boundary OK, probes monotonic
+    D1 D=0.4  k=0.27  settled m=0.0000  flips=False
+    D1 D=0.4  k=0.28  settled m=0.0000  flips=False
+    D1 D=0.4  k=0.29  settled m=0.8743  flips=True
+    D1 D=0.4  k=0.30  settled m=0.8743  flips=True
+    D1 D=0.4  k=0.34  settled m=0.8743  flips=True
+    D1 D=0.4  k=0.96  settled m=0.8743  flips=True
+    D1 D=0.4: boundary OK, probes monotonic
+    D1 D=1.0  k=0.22  settled m=0.0001  flips=False
+    D1 D=1.0  k=0.23  settled m=0.0002  flips=False
+    D1 D=1.0  k=0.24  settled m=0.8792  flips=True
+    D1 D=1.0  k=0.25  settled m=0.8792  flips=True
+    D1 D=1.0  k=0.29  settled m=0.8792  flips=True
+    D1 D=1.0  k=0.96  settled m=0.8792  flips=True
+    D1 D=1.0: boundary OK, probes monotonic
+    D2 D=1.0  k=0.31  settled m=0.0000  flips=False
+    D2 D=1.0  k=0.32  settled m=0.0000  flips=False
+    D2 D=1.0  k=0.33  settled m=0.8684  flips=True
+    D2 D=1.0  k=0.34  settled m=0.8684  flips=True
+    D2 D=1.0  k=0.38  settled m=0.8684  flips=True
+    D2 D=1.0  k=0.96  settled m=0.8684  flips=True
+    D2 D=1.0: boundary OK, probes monotonic
+    D3 t=0.0  k=0.13  settled m=0.0001  flips=False
+    D3 t=0.0  k=0.14  settled m=0.0001  flips=False
+    D3 t=0.0  k=0.15  settled m=0.8733  flips=True
+    D3 t=0.0  k=0.16  settled m=0.8733  flips=True
+    D3 t=0.0  k=0.20  settled m=0.8733  flips=True
+    D3 t=0.0  k=0.96  settled m=0.8733  flips=True
+    D3 t=0.0: boundary OK, probes monotonic
+    D3 t=40.0  k=0.22  settled m=0.0001  flips=False
+    D3 t=40.0  k=0.23  settled m=0.0001  flips=False
+    D3 t=40.0  k=0.24  settled m=0.8733  flips=True
+    D3 t=40.0  k=0.25  settled m=0.8733  flips=True
+    D3 t=40.0  k=0.29  settled m=0.8733  flips=True
+    D3 t=40.0  k=0.96  settled m=0.8733  flips=True
+    D3 t=40.0: boundary OK, probes monotonic
+  All probed boundaries OK: True
+  Non-monotonic flips() detections: none
+
+--- Context (not a verdict): D3 t=0 start vs a 0.25 flip threshold ---
+  D3 starts at facets=0.10; min push 0.15 lifts x1 to 0.25.
+  That matches the earlier attractor-structure C4 result (min one-facet
+  nudge 0.25 from a settled LOW), but that comparison is outside this script.
+  D3 t=40 min push 0.24 vs D1 D=1.0 min push 0.24 (both near fully-dwelt LOW).
+
+----------------------------------------------------------------------
+ FALSIFIER NOTES (interpretation / test-logic caveats; verdicts above are unchanged):
+
+  F1. D1 is coded as 'series is non-increasing AND a[0]-a[-1] >= 0.03'. A plateau between D-steps would still pass the monotonic test. The 0.03 floor is an effect-size cut, not implied by 'falls' alone. In this run the series [0.33, 0.31, 0.29, 0.27, 0.26, 0.24] is strictly decreasing (step diffs [-0.02, -0.02, -0.02, -0.01, -0.02]) with total drop 0.09000000000000002, so the weaker 'non-increasing' test and a strict-fall reading AGREE, and the effect-size cut is met (0.09 >= 0.03).
+
+  F2. D2 tests 'does NOT change with D' as max(b)-min(b) <= 0.01 (one grid step), not exact constancy. A systematic 0.01 slope would still HOLD. In this run b is [0.33, 0.33, 0.33, 0.33, 0.33, 0.33], exactly flat. Also, the control only zeroes D in facet coupling and decay (coup, dec). D still enters the closure equation dc. That leftover path did not move min-push at 0.01 resolution here, but a flat D2 does not prove D is absent from the engine entirely — only that it is absent from the facet coup/dec terms at this grid and this LOW init.
+
+  F3. D3's claim text says waiting makes crossing harder overall, 'even though D has filled'. The coded test is only w[-1] > w[0] (t=40 vs t=0). A dip at an intermediate wait would still pass. In this run the series is [0.15, 0.15, 0.17, 0.22, 0.24], monotonically non-decreasing, so the weaker test and a full 'does not get easier' reading AGREE. D did fill ( 0.020 -> 0.999 ), and facets sank (all-four mean 0.100 -> 0.002), which is the intended tension with D1: more dwelling should help, but waiting still raises the required push because the facets decay.
+
+  F4. The D3 print line reports facets= as x[:3].mean() (x1,x2,x3 only). x4 has different parameters (weaker coupling 0.05, stronger decay 0.44) and is not in that printed mean. In this run x4 stays near the other facets at the printed 3-decimal scale early, then lags slightly lower at later times; it does not change the qualitative picture. The flip test itself correctly uses all four facets (mean > 0.5).
+
+  F5. min_push uses a binary search on a 0.01 grid and assumes flips(k) is monotonic in k. If a larger bump failed while a smaller one succeeded, the search could report the wrong threshold or miss a flip. Boundary checks at D1 (D=0.0, 0.4, 1.0), D2 (D=1.0), and D3 (t=0 and t=40) found flips(p-0.01) False and flips(p) True, and probes at p+0.01, p+0.05, and 0.96 stayed True. No non-monotonic flips() showed up in those probes.
+
+======================================================================

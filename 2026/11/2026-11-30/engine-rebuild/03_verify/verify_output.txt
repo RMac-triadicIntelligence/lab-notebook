@@ -1,0 +1,143 @@
+======================================================================
+ ENGINE REBUILD VERIFICATION
+ rebuild from 01_EQUATIONS.md vs both original scripts
+======================================================================
+
+--- Original engines vs each other (free-running default) ---
+  1000 states in (0.01,0.99)^8, seed 20261130
+  max |attractor f - dwelling make_f()|  logit RHS: 0.000e+00
+  max |natural RHS implied by each|:                 0.000e+00
+
+--- (c) Direct RHS comparison at random states ---
+  ensemble: 800 uniform in (0.01,0.99)^8 + 200 with 1–3 coords near a boundary
+  seed 2601130 (distinct from the census seed)
+  rebuild vs attractor f()  [free-running, D in facets]:  n=1000
+    max |logit  RHS rebuild - original| = 1.455192e-11   median 0.000e+00
+    max |natural RHS rebuild - original| = 5.329071e-15   median 1.301e-18
+  rebuild vs dwelling make_f()  [free-running default]:  n=1000
+    max |logit  RHS rebuild - original| = 1.455192e-11   median 0.000e+00
+    max |natural RHS rebuild - original| = 5.329071e-15   median 1.301e-18
+  rebuild vs dwelling make_f(clamp=0.6)  [D held, D in facets]:  n=400
+    max |logit  RHS rebuild - original| = 2.273737e-13   median 0.000e+00
+    max |natural RHS rebuild - original| = 5.329071e-15   median 0.000e+00
+  rebuild vs dwelling make_f(clamp=0.6, d_in_facets=False)  [D2 control]:  n=400
+    max |logit  RHS rebuild - original| = 1.136868e-13   median 0.000e+00
+    max |natural RHS rebuild - original| = 3.552714e-15   median 0.000e+00
+
+  helper comparison (rebuild vs attractor defs) on the same 1000 logit/natural pairs:
+    max |sigmoid rebuild - orig| = 0.000000e+00
+    max |logit    rebuild - orig| = 0.000000e+00  (interior 800)
+    max |Hill     rebuild - orig| = 0.000000e+00
+    max |D*(m)    rebuild - orig| = 0.000000e+00
+
+--- (a) Attractor census and C4, run on the rebuild (logit integration) ---
+  protocol copied from the attractor script: seed 20261130, 60 wide + 60 low-facet inits, t=90
+  max |terminal_rebuild - terminal_original| over 120 inits: 2.220446e-16
+  median of those per-init max-norms: 1.110e-16
+  inits with max-norm > 1e-8: 0
+  inits with max-norm > 1e-6: 0
+  rebuild clusters @ 2dp: [(0.0, 0.0, 1.0), (0.87, 0.23, 0.32)]  counts={(0.0, 0.0, 1.0): 3, (0.87, 0.23, 0.32): 117}
+  original clusters @ 2dp: [(0.0, 0.0, 1.0), (0.87, 0.23, 0.32)]  counts={(0.0, 0.0, 1.0): 3, (0.87, 0.23, 0.32): 117}
+  rebuild  max |D-D*(m)| = 1.849469e-06   min D = 0.317111
+  original max |D-D*(m)| = 1.849469e-06   min D = 0.317111
+  rebuild cluster (0.0, 0.0, 1.0): n=3  mean (m,c,D)=(0.00003218,0.00004558,0.99998870)
+  rebuild cluster (0.87, 0.23, 0.32): n=117  mean (m,c,D)=(0.87327501,0.22626765,0.31711101)
+
+  C4 protocol: settle from facets=0.10, c=Mf=Ms=D=0.30; scan one-facet nudge; set c=0.6
+  rebuild LOW: [3.00661233e-05, 3.00661233e-05, 3.00661233e-05, 5.47273876e-11,
+ 2.92677664e-05, 2.47255339e-05, 8.52105499e-05, 9.99992082e-01]   m=0.000023 c=0.000029 D=0.999992
+  orig    LOW: [3.00661233e-05, 3.00661233e-05, 3.00661233e-05, 5.47273876e-11,
+ 2.92677664e-05, 2.47255339e-05, 8.52105499e-05, 9.99992082e-01]   m=0.000023 c=0.000029 D=0.999992
+  |LOW rebuild - orig| max = 0.000000e+00
+  rebuild min one-facet flip = 0.25   orig = 0.25   reference = 0.25
+  rebuild c=0.6 settled m=0.000000 c=0.000000 flips=False
+  orig    c=0.6 settled m=0.000000 c=0.000000 flips=False
+    rebuild scan dx=0.20  m=0.0000  flip=False
+    rebuild scan dx=0.25  m=0.8733  flip=True
+    rebuild scan dx=0.30  m=0.8733  flip=True
+
+  cross-check: same C4 init settled in NATURAL coordinates on the rebuild
+  natural LOW: m=0.000023 c=0.000029 D=0.999992
+  |natural LOW - logit LOW| max = 1.826738e-09
+  natural min one-facet flip = 0.25   c=0.6 flips=False
+
+--- (b) Dwelling-Crossing D1/D2/D3, run on the rebuild (logit integration) ---
+  D1  D held fixed, D in facets:
+    D=0.0  rebuild=0.33  original=0.33
+    D=0.2  rebuild=0.31  original=0.31
+    D=0.4  rebuild=0.29  original=0.29
+    D=0.6  rebuild=0.27  original=0.27
+    D=0.8  rebuild=0.26  original=0.26
+    D=1.0  rebuild=0.24  original=0.24
+  D2  CONTROL, D held, D removed from coupling/decay:
+    D=0.0  rebuild=0.33  original=0.33
+    D=0.2  rebuild=0.33  original=0.33
+    D=0.4  rebuild=0.33  original=0.33
+    D=0.6  rebuild=0.33  original=0.33
+    D=0.8  rebuild=0.33  original=0.33
+    D=1.0  rebuild=0.33  original=0.33
+  D3  free-running, facets start 0.10, D starts 0.02:
+    t=0.0   rebuild facets123=0.100000 D=0.020000 push=0.15
+           orig    facets123=0.100000 D=0.020000 push=0.15
+           |state rebuild-orig| max=0.000000e+00
+    t=1.0   rebuild facets123=0.083804 D=0.522332 push=0.15
+           orig    facets123=0.083804 D=0.522332 push=0.15
+           |state rebuild-orig| max=0.000000e+00
+    t=4.0   rebuild facets123=0.059551 D=0.935489 push=0.17
+           orig    facets123=0.059551 D=0.935489 push=0.17
+           |state rebuild-orig| max=0.000000e+00
+    t=20.0  rebuild facets123=0.013931 D=0.996287 push=0.22
+           orig    facets123=0.013931 D=0.996287 push=0.22
+           |state rebuild-orig| max=0.000000e+00
+    t=40.0  rebuild facets123=0.002371 D=0.999374 push=0.24
+           orig    facets123=0.002371 D=0.999374 push=0.24
+           |state rebuild-orig| max=0.000000e+00
+  D1 rebuild [0.33, 0.31, 0.29, 0.27, 0.26, 0.24]  orig [0.33, 0.31, 0.29, 0.27, 0.26, 0.24]  reference [0.33, 0.31, 0.29, 0.27, 0.26, 0.24]
+  D2 rebuild [0.33, 0.33, 0.33, 0.33, 0.33, 0.33]  orig [0.33, 0.33, 0.33, 0.33, 0.33, 0.33]  reference [0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+  D3 rebuild [0.15, 0.15, 0.17, 0.22, 0.24]  orig [0.15, 0.15, 0.17, 0.22, 0.24]  reference [0.15, 0.15, 0.17, 0.22, 0.24]
+  D1 predicate: rebuild HOLDS   orig HOLDS
+  D2 predicate: rebuild HOLDS   orig HOLDS
+  D3 predicate: rebuild HOLDS   orig HOLDS
+
+  cross-check: D1 endpoints in NATURAL coordinates (rebuild only)
+    natural D=0.0 min push = 0.33   (logit rebuild 0.33)
+    natural D=1.0 min push = 0.24   (logit rebuild 0.24)
+
+--- (d) Terminal states from 20 shared inits ---
+  first 10 wide + first 10 low-facet inits from the census seed 20261130, t=90
+  [wide 00] logit-vs-orig 1.110e-16  nat-vs-logit 4.979e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 01] logit-vs-orig 2.220e-16  nat-vs-logit 3.088e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 02] logit-vs-orig 2.220e-16  nat-vs-logit 3.617e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 03] logit-vs-orig 0.000e+00  nat-vs-logit 1.398e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 04] logit-vs-orig 0.000e+00  nat-vs-logit 7.689e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 05] logit-vs-orig 1.110e-16  nat-vs-logit 2.820e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 06] logit-vs-orig 0.000e+00  nat-vs-logit 2.996e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 07] logit-vs-orig 0.000e+00  nat-vs-logit 5.477e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 08] logit-vs-orig 5.551e-17  nat-vs-logit 2.107e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [wide 09] logit-vs-orig 1.110e-16  nat-vs-logit 9.315e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  10] logit-vs-orig 2.220e-16  nat-vs-logit 3.225e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  11] logit-vs-orig 1.110e-16  nat-vs-logit 9.593e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  12] logit-vs-orig 2.220e-16  nat-vs-logit 3.915e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  13] logit-vs-orig 2.220e-16  nat-vs-logit 1.276e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  14] logit-vs-orig 2.220e-16  nat-vs-logit 4.662e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  15] logit-vs-orig 2.220e-16  nat-vs-logit 8.393e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  16] logit-vs-orig 1.110e-16  nat-vs-logit 3.941e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  17] logit-vs-orig 0.000e+00  nat-vs-logit 4.499e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  18] logit-vs-orig 2.220e-16  nat-vs-logit 1.009e-12  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  [low  19] logit-vs-orig 1.110e-16  nat-vs-logit 1.145e-13  orig m=0.8733 c=0.2263 D=0.3171  reb  m=0.8733 c=0.2263 D=0.3171
+  max |rebuild logit terminal - original| over 20 = 2.220446e-16
+  max |rebuild natural terminal - rebuild logit|   = 1.008860e-12
+  basin disagreements, logit rebuild vs orig: 0 / 20
+  basin disagreements, natural vs logit rebuild: 0 / 20
+
+----------------------------------------------------------------------
+ MATCH / MISMATCH SUMMARY
+  (c) max logit RHS error over all compared ensembles: 1.455192e-11
+  (a) census 2dp clusters rebuild=[(0.0, 0.0, 1.0), (0.87, 0.23, 0.32)] orig=[(0.0, 0.0, 1.0), (0.87, 0.23, 0.32)]  match=True
+  (a) census counts rebuild={(0.0, 0.0, 1.0): 3, (0.87, 0.23, 0.32): 117} orig={(0.0, 0.0, 1.0): 3, (0.87, 0.23, 0.32): 117}
+  (a) C4 flip rebuild=0.25 orig=0.25  c-flip rebuild=False orig=False
+  (b) D1 tables equal: True
+  (b) D2 tables equal: True
+  (b) D3 tables equal: True
+  (d) max logit terminal error on 20 shared inits: 2.220446e-16
+  (d) max natural-vs-logit terminal error on 20:   1.008860e-12

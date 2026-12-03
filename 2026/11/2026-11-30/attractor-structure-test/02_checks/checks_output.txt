@@ -1,0 +1,156 @@
+======================================================================
+ INDEPENDENT CHECKS — Attractor-Structure Test
+ (does not change original verdicts)
+======================================================================
+
+--- (a) Census clusters and 2dp rounding ---
+ Recomputed census: 120 terminals
+ Distinct (m,c,D) @ 2dp: 2
+ Per-cluster detail (original count= uses m and D only; we also count with c):
+    cluster m=0.00 c=0.00 D=1.00
+      count(m,D) only  = 3   [this is what the original prints]
+      count(m,c,D)     = 3
+    cluster m=0.87 c=0.23 D=0.32
+      count(m,D) only  = 117   [this is what the original prints]
+      count(m,c,D)     = 117
+ Sum of original count=(m,D) lines = 120
+ Sum of count=(m,c,D) lines        = 120
+ True number of terminals          = 120
+
+ Unrounded (m,c,D) ranges, and finer rounding:
+    2dp cluster (np.float64(0.0), np.float64(0.0), np.float64(1.0)): n=3
+      m: min=0.0000215671  max=0.0000478731  span=2.631e-05  mean=0.0000321848
+      c: min=0.0000346720  max=0.0000627206  span=2.805e-05  mean=0.0000455766
+      D: min=0.9999831897  max=0.9999924270  span=9.237e-06  mean=0.9999886987
+      Mf: min=0.0000236483  max=0.0000524928  span=2.884e-05  mean=0.0000352905
+      Ms: min=0.0000873221  max=0.0001813039  span=9.398e-05  mean=0.0001226580
+      x1: min=0.0000335179  max=0.0000698187  span=3.630e-05
+      x2: min=0.0000266492  max=0.0000593583  span=3.271e-05
+      x3: min=0.0000141554  max=0.0000623153  span=4.816e-05
+      x4: min=0.0000000001  max=0.0000000001  span=4.029e-12
+    2dp cluster (np.float64(0.87), np.float64(0.23), np.float64(0.32)): n=117
+      m: min=0.8732750112  max=0.8732750112  span=1.132e-14  mean=0.8732750112
+      c: min=0.2262676468  max=0.2262676468  span=4.929e-14  mean=0.2262676468
+      D: min=0.3171110084  max=0.3171110084  span=8.387e-13  mean=0.3171110084
+      Mf: min=0.8732750112  max=0.8732750112  span=1.688e-14  mean=0.8732750112
+      Ms: min=0.8732587631  max=0.8732755959  span=1.683e-05  mean=0.8732699090
+      x1: min=0.9884413632  max=0.9884413632  span=1.499e-14
+      x2: min=0.9884413632  max=0.9884413632  span=1.499e-14
+      x3: min=0.9884413632  max=0.9884413632  span=1.499e-14
+      x4: min=0.5277759550  max=0.5277759550  span=5.551e-16
+ Distinct (m,c,D) @ 2dp: 2  -> [(0.0, 0.0, 1.0), (0.87, 0.23, 0.32)]
+ Distinct (m,c,D) @ 3dp: 2  -> [(0.0, 0.0, 1.0), (0.873, 0.226, 0.317)]
+ Distinct (m,c,D) @ 4dp: 3  -> [(0.0, 0.0, 1.0), (0.0, 0.0001, 1.0), (0.8733, 0.2263, 0.3171)]
+ Distinct (m,c,D) @ 5dp: 4  -> [(2e-05, 3e-05, 0.99999), (3e-05, 4e-05, 0.99999), (5e-05, 6e-05, 0.99998), (0.87328, 0.22627, 0.31711)]
+ Distinct (m,c,D) @ 6dp: 4  -> [(2.2e-05, 3.5e-05, 0.999992), (2.7e-05, 3.9e-05, 0.99999), (4.8e-05, 6.3e-05, 0.999983), (0.873275, 0.226268, 0.317111)]
+
+ Distance of each terminal's (m,c,D) to the nearer 2dp half-up boundary (0.005):
+    m: min distance to *.xx5 boundary = 0.172499 (in 2dp-units: 0.172499 of a 0.01 step)
+    c: min distance to *.xx5 boundary = 0.126765 (in 2dp-units: 0.126765 of a 0.01 step)
+    D: min distance to *.xx5 boundary = 0.211101 (in 2dp-units: 0.211101 of a 0.01 step)
+ Python round() vs numpy.round() disagreements on (m,c,D)@2dp: 0 / 120
+  (cluster membership uses Python round(); count= uses numpy.round)
+
+ Full 8-var uniqueness (rounded):
+    distinct 8-tuples @ 2dp: 2
+    distinct 8-tuples @ 4dp: 3
+    distinct 8-tuples @ 6dp: 18
+    distinct 8-tuples @ 8dp: 114
+
+ Settlement residual (|d logit / dt| = |f(t,z)|) at each terminal:
+    max |f| over 120 terminals: 2.200e-01
+    median |f|: 5.474e-06
+    terminals with max|f| > 1e-4: 3
+    terminals with max|f| > 1e-3: 3
+
+--- (b) C2: D slaved to D*(m) ---
+    formula: D*(m) = 0.8(1-m) / (0.8(1-m) + 0.25 m)
+    max |D - D*(m)| = 0.0000018495   (original threshold < 0.01)
+    mean |D - D*(m)| = 0.0000000311
+    cluster m≈0.000032: D≈0.999989  D*(m)=0.999990  err=1.243e-06
+    cluster m≈0.873275: D≈0.317111  D*(m)=0.317111  err=5.040e-14
+    C2 predicate (slave_err < 0.01): True
+
+--- (c) C4: LOW state, facet nudge, closure nudge ---
+    LOW from facets=0.10: is_low=True
+    full 8-var LOW state: [3.00661233e-05, 3.00661233e-05, 3.00661233e-05, 5.47273876e-11,
+ 2.92677664e-05, 2.47255339e-05, 8.52105499e-05, 9.99992082e-01]
+    m=0.0000225496  c=0.0000292678  D=0.9999920820  D*(m)=0.9999929531
+    facet-nudge scan (additive to x1, cap 0.98):
+      dx=0.05  x1->0.0500  settled m=0.0000  flip=False
+      dx=0.10  x1->0.1000  settled m=0.0000  flip=False
+      dx=0.15  x1->0.1500  settled m=0.0000  flip=False
+      dx=0.20  x1->0.2000  settled m=0.0000  flip=False
+      dx=0.25  x1->0.2500  settled m=0.8733  flip=True  <-- first flip
+      dx=0.30  x1->0.3000  settled m=0.8733  flip=True
+      dx=0.35  x1->0.3500  settled m=0.8733  flip=True
+    original closure test: set c to 0.6 (absolute), not c+flip
+      started at c=0.000029; delta = 0.599971  (facet min-flip was 0.25)
+      settled m=0.000000 c=0.000000 D=1.000000  flips=False
+      full 8-var after c=0.6: [1.16224228e-08, 1.16224228e-08, 1.16224228e-08, 2.70347945e-11,
+ 1.12917051e-08, 9.57908136e-09, 3.11866471e-08, 9.99999997e-01]
+    EXTRA (not in original): same-size additive nudge c += 0.25 -> c_set=0.2500
+      settled m=0.000000 c=0.000000  flips=False
+    C4 predicate (is_low and flip is not None and not c_flips): True
+
+--- (d) C5: genesis bistability and min-nudge vs wait ---
+    genesis attractors @ 2dp (15x15 grid, 225 inits): [(0.0, 0.0), (0.98, 0.98)]
+      distinct (r,i) @ 2dp: 2  [(0.0, 0.0), (0.98, 0.98)]
+      distinct (r,i) @ 3dp: 2  [(0.0, 0.0), (0.98, 0.98)]
+      distinct (r,i) @ 4dp: 2  [(0.0, 0.0), (0.9801, 0.9801)]
+      distinct (r,i) @ 6dp: 2  [(0.0, 0.0), (0.980053, 0.980053)]
+    basin counts @ 2dp:
+      (0.0, 0.0): 15 / 225
+      (0.98, 0.98): 210 / 225
+      (0.0, 0.0) unrounded r in [0.0000000012,0.0000000267]  i in [0.0000000012,0.0000000267]
+      (0.98, 0.98) unrounded r in [0.9800533117,0.9800533117]  i in [0.9800533117,0.9800533117]
+    intervene t=2    state before nudge (r,i)=(0.134889,0.088622)  min nudge = 0.14
+    intervene t=5    state before nudge (r,i)=(0.074189,0.050504)  min nudge = 0.21
+    intervene t=10   state before nudge (r,i)=(0.027296,0.018617)  min nudge = 0.26
+    intervene t=25   state before nudge (r,i)=(0.001359,0.000927)  min nudge = 0.29
+    intervene t=45   state before nudge (r,i)=(0.000025,0.000017)  min nudge = 0.29
+    min-nudge series: [0.14, 0.21, 0.26, 0.29, 0.29]
+    series is monotonically non-decreasing: True
+    any step falls: False
+    original C5 test uses only mins[-1] >= mins[0]: True
+    NOTE: mins[-1] >= mins[0] can pass even if the nudge falls at an intermediate wait.
+    In this run the weaker test and full monotonicity AGREE (series never falls).
+    C5 predicate (len(ends)==2 and None not in mins and mins[-1]>=mins[0]): True
+
+--- Verdict-logic notes (C1, C3) ---
+    C1 predicate (len(clusters_2dp)==2): True
+    C1 clusters by 2dp rounding of (m,c,D) only, from 120 stratified random inits.
+    This can (i) merge distinct attractors that agree at 2dp, or
+    (ii) split one attractor if numerical spread straddles a 2dp boundary.
+    It also does not inspect other coordinates (individual facets, Mf, Ms)
+    when declaring 'exactly two attractors'.
+    min terminal D = 0.3171110084   Da = 0.22
+    C3 predicate (D.min() > Da, strict): True
+    If the predicate were D.min() >= Da: True
+    Claim text says 'No attractor has D below Da'. A value exactly equal to
+    Da would satisfy the claim text but FAIL the strict-inequality predicate.
+    In this run min D is 0.31711, well above 0.22, so the distinction is moot.
+    min D comes from the HIGH cluster (LOW has D≈1.0). Both attractors are above Da,
+    so a D>Da gate is armed at both and cannot discriminate HIGH vs LOW.
+
+----------------------------------------------------------------------
+ Original predicates recomputed in this check (should match the printed run):
+  C1 two attractors                  HOLDS
+  C2 D slaved to m                   HOLDS
+  C3 D never below Da                HOLDS
+  C4 LOW flips via facets, not c     HOLDS
+  C5 genesis bistable, no readiness  HOLDS
+
+ FALSIFIER NOTES (interpretation / test-logic caveats; verdicts above are unchanged):
+
+  F1. C1 counts distinct Python-round((m,c,D), 2) tuples from 120 random inits, not a complete attractor inventory. In this run, finer rounding (3–6dp) and the full 8-var tuples still yield exactly two tight clouds, and no terminal sits near a 2dp rounding boundary, so the 'exactly two attractors' conclusion is not an artifact of 2dp rounding here. It remains a finite-sample, finite-time (t=90) census.
+
+  F2. The printed count= line uses numpy.round on (m, D) only and ignores c. If two clusters shared m and D but differed in c, both lines would print the combined count (and the sum of counts could exceed 120). In this run m and D uniquely identify the two clusters (0.00/1.00 vs 0.87/0.32), so the printed counts 3 and 117 are correct. Cluster *membership* uses Python round() on (m,c,D); count= uses numpy.round on (m,D). No Python-vs-numpy disagreement occurred in this census.
+
+  F3. C3 uses a strict inequality D.min() > Da. The claim text is 'no attractor has D below Da'. Equality would make the text true and the predicate FAIL. Moot here: min terminal D = 0.31711 >> 0.22.
+
+  F4. C4's claim text says 'the same-size nudge to closure c alone does NOT' flip. The script does not apply the same-size (dx=0.25) nudge to c; it sets c absolutely to 0.6 (a larger displacement of 0.6 from c≈0). That stronger nudge still does not flip, and an extra same-size c += 0.25 check also does not flip, so the claim holds in this run — but the coded test is not a literal same-size comparison.
+
+  F5. C5's claim text says the minimum flipping nudge 'does NOT fall with waiting time'. The coded test is only mins[-1] >= mins[0] (t=45 vs t=2). A dip at an intermediate wait would still pass. In this run the series is [0.14, 0.21, 0.26, 0.29, 0.29], monotonically non-decreasing, so the weaker test and the full 'does not fall' reading AGREE.
+
+======================================================================

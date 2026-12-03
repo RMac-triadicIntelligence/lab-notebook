@@ -1,0 +1,1 @@
+old-style 300 uniform(0.08,0.92) inits on 8-var engine (seed 7, t=90, copy of attractor_structure_test.py f/settle): LOW (m<0.1): 0  HIGH (m>0.8): 300  other: 0   [run 3 Dec 2026, from /home/box/.cursor terminal log]

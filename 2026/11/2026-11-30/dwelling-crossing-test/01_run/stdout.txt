@@ -1,0 +1,28 @@
+======================================================================
+ DWELLING-CROSSING TEST
+======================================================================
+ D1  D held fixed, D acts on facets (engine as written):
+     D=0.0  min push = 0.33
+     D=0.2  min push = 0.31
+     D=0.4  min push = 0.29
+     D=0.6  min push = 0.27
+     D=0.8  min push = 0.26
+     D=1.0  min push = 0.24
+ D2  CONTROL: D held fixed, D removed from facet coupling/decay:
+     D=0.0  min push = 0.33
+     D=0.2  min push = 0.33
+     D=0.4  min push = 0.33
+     D=0.6  min push = 0.33
+     D=0.8  min push = 0.33
+     D=1.0  min push = 0.33
+ D3  free-running: facets start 0.10, D starts 0.02; push one facet at time t:
+     t=0.0  facets=0.100 D=0.020  min push = 0.15
+     t=1.0  facets=0.084 D=0.522  min push = 0.15
+     t=4.0  facets=0.060 D=0.935  min push = 0.17
+     t=20.0 facets=0.014 D=0.996  min push = 0.22
+     t=40.0 facets=0.002 D=0.999  min push = 0.24
+----------------------------------------------------------------------
+  D1 more dwelling -> smaller push   HOLDS
+  D2 control is flat                 HOLDS
+  D3 waiting is harder overall       HOLDS
+======================================================================
