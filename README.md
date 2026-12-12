@@ -33,6 +33,8 @@ Each day folder has its own `README.md` summarizing what was tested and what hel
 - [2026-11-30](2026/11/2026-11-30/) — Attractor-structure test (C1–C5), Dwelling-Crossing test (D1–D3), and engine rebuild from equations
 - [2026-12-01](2026/12/2026-12-01/) — D3 no-head-start check
 - [2026-12-03](2026/12/2026-12-03/) — Old-style census side check of the LOW attractor
+- [2026-12-10](2026/12/2026-12-10/) — Hash commitment: outside read of the MLAA v0.1 wire spec (fingerprint only)
+- [2026-12-11](2026/12/2026-12-11/) — Hash commitments: MLAA X1 Reader Assembly v0.1 and its second-seat check (fingerprints only)
 
 ## Layout
 
