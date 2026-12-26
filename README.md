@@ -43,7 +43,7 @@ Each day folder contains topic subfolders, a `MANIFEST.md` (original path, mtime
 
 ## Withheld material
 
-Blind-round salts, salt/value receipts, embedded private keys, anything from the still-blind `grace_window` round, and archives containing those are **not** included. Their SHA-256 is listed in the manifest so the files can be proven later without revealing them now. Virtual environments, `__pycache__`, and Name Badge Networking material are excluded entirely.
+Blind-round salts, salt/value receipts, embedded private keys, anything from the still-blind `grace_window` round, and archives containing those are **not** included. Their SHA-256 is listed in the manifest so the files can be proven later without revealing them now. Virtual environments and `__pycache__` are excluded entirely.
 
 Nothing here is invented: where code is missing from a pack, it is missing here too.
 
